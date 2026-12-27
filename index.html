@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROCKS LIKE - Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #080b18;
+      color: white;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px 10px;
+    }
+
+    header h1 {
+      color: #00eaff;
+      font-size: 30px;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      color: #aab4d0;
+      margin-top: 10px;
+    }
+
+    .container {
+      max-width: 450px;
+      margin: 25px auto;
+      padding: 25px;
+      background: #121a30;
+      border: 1px solid #263b61;
+      border-radius: 18px;
+      box-shadow: 0 0 25px #00d9ff20;
+    }
+
+    h2 {
+      text-align: center;
+      color: #00eaff;
+      margin-bottom: 22px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 8px;
+      color: #cbd5f0;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 9px;
+      border: 1px solid #34476e;
+      background: #080f20;
+      color: white;
+      outline: none;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 22px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(90deg, #00d9ff, #7655ff);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #message {
+      margin-top: 18px;
+      text-align: center;
+      color: #ffd166;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      color: #7885a5;
+      margin-top: 35px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>ROCKS LIKE</h1>
+    <p>Free Fire Like Management Dashboard</p>
+  </header>
+
+  <main class="container">
+    <h2>LIKE DASHBOARD</h2>
+
+    <form id="likeForm">
+      <label for="uid">Enter Player UID</label>
+      <input
+        type="text"
+        id="uid"
+        placeholder="Enter your Player UID"
+        required
+      >
+
+      <button type="submit">SUBMIT REQUEST</button>
+    </form>
+
+    <div id="message">
+      Enter your UID to prepare a request.
+    </div>
+  </main>
+
+  <footer>
+    © 2026 ROCKS LIKE | All Rights Reserved
+  </footer>
+
+  <script>
+    document.getElementById("likeForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const uid = document.getElementById("uid").value.trim();
+      const message = document.getElementById("message");
+
+      if (!/^\d+$/.test(uid)) {
+        message.textContent = "Please enter a valid numeric UID.";
+        return;
+      }
+
+      message.textContent =
+        "UID accepted: " + uid +
+        ". Authorized API connection is required to process likes.";
+    });
+  </script>
+
+</body>
+</html>
